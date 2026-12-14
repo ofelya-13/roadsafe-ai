@@ -1,0 +1,2 @@
+# RoadSafe AI
+Export the fitted `best` pipeline from the Colab notebook as model.joblib. Replace requirements.txt with the version-pinned file exported by Colab. Put both in this directory. Run `pip install -r requirements.txt` then `streamlit run app.py`, or upload these files to a GitHub repository and deploy app.py on Streamlit Community Cloud. Only load the model you exported yourself. The dashboard works without the model; prediction requires it.
