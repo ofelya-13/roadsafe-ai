@@ -34,7 +34,7 @@ elif page=='Predict':
   if not (ROOT/'model.joblib').exists(): st.error('Model not installed. Add model.joblib exported from the project notebook.')
   else:
    try:
-    model=joblib.load(ROOT/'model.joblib'); frame=pd.DataFrame([values])[list(model.feature_names_in_)]; score=float(model.predict_proba(frame)[0,list(model.classes_).index(1)]); pred=int(model.predict(frame)[0]); st.metric('Model classification','Severe' if pred else 'Slight'); st.metric('Severe class score',f'{score:.1%}'); st.progress(score); st.caption('Uncalibrated model score; not a validated real-world probability. Missing inputs are handled by the fitted pipeline.')
+    model=joblib.load(ROOT/'model.joblib'); frame=pd.DataFrame([values])[list(model.feature_names_in_)].astype(float); score=float(model.predict_proba(frame)[0,list(model.classes_).index(1)]); pred=int(model.predict(frame)[0]); st.metric('Model classification','Severe' if pred else 'Slight'); st.metric('Severe class score',f'{score:.1%}'); st.progress(score); st.caption('Uncalibrated model score; not a validated real-world probability. Missing inputs are handled by the fitted pipeline.')
    except Exception as e: st.error(f'Model could not run: {e}')
 elif page=='Data dashboard':
  st.header('Exploratory analysis · training set')
